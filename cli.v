@@ -259,12 +259,12 @@ fn parse_positive_int(raw string, label string) !int {
 }
 
 fn print_usage() {
-	println('usage: interfdo [flags] <iface>=[user:pass@][ip:]port ...')
+	println('usage: interfacedo [flags] <iface>=[user:pass@][ip:]port ...')
 	println('')
 	println('examples:')
-	println('  sudo interfdo wlan0=12334 wlan1=0.0.0.0:5000 -v')
-	println('  sudo interfdo -u admin:secret wlan0=1080 rmnet_data0=0.0.0.0:1081')
-	println('  sudo interfdo wlan0=alice:1234@0.0.0.0:1080 eth0=@1081 -d 1.1.1.1,8.8.8.8')
+	println('  sudo interfacedo wlan0=12334 wlan1=0.0.0.0:5000 -v')
+	println('  sudo interfacedo -u admin:secret wlan0=1080 rmnet_data0=0.0.0.0:1081')
+	println('  sudo interfacedo wlan0=alice:1234@0.0.0.0:1080 eth0=@1081 -d 1.1.1.1,8.8.8.8')
 	println('')
 	println('flags:')
 	println('  -v, --verbose          log connections and errors')
