@@ -5,7 +5,7 @@ import os
 fn main() {
 	os.signal_ignore(.pipe)
 	cfg := parse_args(os.args[1..]) or {
-		eprintln('interf: ${err}')
+		eprintln('interfacedo: ${err}')
 		eprintln('run with -h for usage')
 		exit(1)
 	}
@@ -17,11 +17,11 @@ fn main() {
 	for b in cfg.bindings {
 		check_bind_device(b.iface) or {
 			if err.code() == err_perm || err.code() == err_acces {
-				eprintln('interf: ${b.iface}: permission denied (need root or CAP_NET_RAW)')
+				eprintln('interfacedo: ${b.iface}: permission denied (need root or CAP_NET_RAW)')
 				exit(1)
 			}
 			if err.code() == err_nodev || !iface_exists(b.iface) {
-				eprintln('interf: warning: interface ${b.iface} not present yet')
+				eprintln('interfacedo: warning: interface ${b.iface} not present yet')
 			}
 		}
 	}
@@ -32,7 +32,7 @@ fn main() {
 			for fd in listeners {
 				close_fd(fd)
 			}
-			eprintln('interf: listen ${b.addr} (${b.iface}): ${err}')
+			eprintln('interfacedo: listen ${b.addr} (${b.iface}): ${err}')
 			exit(1)
 		}
 		listeners << lfd
